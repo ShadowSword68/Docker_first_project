@@ -1,0 +1,1 @@
+Aby uruchomić projekt, zainstaluj Docker i wykonaj polecenie docker-compose up --build -d. Witryna będzie dostępna pod adresem localhost.

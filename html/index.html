@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Wejście</title>
+</head>
+<body>
+    <h2>Wejście do systemu</h2>
+    <input id="user" placeholder="Login"><br>
+    <input id="pass" type="password" placeholder="Hasło"><br>
+    <button onclick="login()">Wejdź</button>
+    <p>Brak konta? <a href="register.html">Zarejestruj się</a></p>
+    <script>
+        async function login() {
+            const res = await fetch('http://localhost:5000/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: user.value, password: pass.value})
+            });
+            const data = await res.json();
+            if (data.success) {
+                localStorage.setItem('role', data.role);
+                window.location.href = data.role === 'admin' ? 'admin.html' : 'user.html';
+            } else { alert('Błąd logowania!'); }
+        }
+    </script>
+</body>
+</html>

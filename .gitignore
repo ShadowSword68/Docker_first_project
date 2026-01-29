@@ -1,0 +1,12 @@
+# Ignore database data directory
+db_data/
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore environment variables file and IDE settings
+.env
+.vscode/
+.idea/

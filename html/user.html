@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Personalny konto</title>
+</head>
+<body>
+    <h1>Witaj, Użytkowniku!</h1>
+    <p>To jest strona główna dla zwykłych użytkowników.</p>
+    <button onclick="logout()">Wyloguj się</button>
+
+    <script>
+        if (localStorage.getItem('role') !== 'user') window.location.href = 'index.html';
+        function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: moja_baza
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: projekt_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - projekt_network
+
+  backend:
+    build: ./backend
+    container_name: moj_backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - database
+    networks:
+      - projekt_network
+
+  frontend:
+    image: nginx:alpine
+    container_name: moj_frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    networks:
+      - projekt_network
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+    networks:
+      - projekt_network
+
+networks:
+  projekt_network:
+    driver: bridge
+
+volumes:
+  db_data:

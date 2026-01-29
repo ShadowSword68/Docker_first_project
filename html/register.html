@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejestracja</title>
+</head>
+<body>
+    <h2>Rejestracja nowego użytkownika</h2>
+    <input id="regUser" placeholder="Wprowadź login"><br>
+    <input id="regPass" type="password" placeholder="Wprowadź hasło"><br>
+    <button onclick="register()">Zarejestruj się</button>
+    <p><a href="index.html">Powrót do logowania</a></p>
+
+    <script>
+        async function register() {
+            const res = await fetch('http://localhost:5000/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: regUser.value, password: regPass.value})
+            });
+            if (res.ok) {
+                alert('Rejestracja przebiegła pomyślnie!');
+                window.location.href = 'index.html';
+            } else { alert('Błąd: użytkownik już istnieje'); }
+        }
+    </script>
+</body>
+</html>
